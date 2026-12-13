@@ -15,7 +15,6 @@ async def main():
         print("POCKET_ID_URL or POCKET_ID_API_KEY is not set.")
         return
         
-    api_url = f"{pocket_id_url}/api/users"
     headers = {
         "X-API-KEY": pocket_id_api_key,
         "Accept": "application/json"
@@ -23,7 +22,11 @@ async def main():
 
     try:
         async with httpx.AsyncClient() as client:
-            response = await client.get(api_url, headers=headers)
+            # Pocket ID v3 moved the admin endpoints under /api/admin; v2 only has /api/users.
+            for path in ("/api/admin/users", "/api/users"):
+                response = await client.get(f"{pocket_id_url}{path}", headers=headers)
+                if response.status_code != 404:
+                    break
             response.raise_for_status()
             
             data = response.json()

@@ -79,6 +79,9 @@ async def sync(request: Request):
 
     # Get Pocket ID groups for the user
     user_pocketid_groups = await helpers.pocketid.get_pocketid_groups_of_user(user_email)
+    if user_pocketid_groups is None:
+        logger.error("Skipping sync: could not get the user's groups from Pocket ID")
+        return({'status': 'pocketid-error'})
 
     # Get Outline groups for the user
     user_outline_groups = await helpers.outline.get_outline_groups(user_id=outline_id)

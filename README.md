@@ -46,6 +46,8 @@ The `SYNC_GROUP_REGEX` environment variable allows you to filter which groups sh
 5. Enter in the URL of a subdomain you plan to host the connector on, and **make sure it ends in `/sync`. This is important.** Then, tick the box for **users.signin**, and then scroll all the way down and click **Create**.
 
 ## Pocket ID Setup
+Works with Pocket ID v2 and v3.
+
 1. Login to your Pocket ID instance as an administrator. Navigate to **Settings -> Admin -> API Keys**.
 2. Click **Add API Key**, give it a name like `Outline Connector`, set an expiration date if desired, and provide a description.
 3. Click **Generate API Key** and copy the generated key. Make sure to save it somewhere safe, as it won't be displayed again.
